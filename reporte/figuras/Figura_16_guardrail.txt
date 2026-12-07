@@ -1,0 +1,31 @@
+Figura 16: Guardrail de ejecución en código: lista blanca, validación, límites y aprobación humana.
+
+def decidir(llamada, tier, uso):
+    """GUARDRAIL DE EJECUCIÓN: se aplica a CADA llamada a herramienta. Devuelve (veredicto, motivo).
+
+    llamada = {"name":..., "args":...} · tier = niveles de riesgo · uso = cuántas veces ya se llamó cada herramienta en esta solicitud
+    """
+    nombre, args = llamada["name"], llamada["args"]
+    # 1) LISTA BLANCA: lo que no está en la lista, se niega por defecto
+    if nombre not in tier:
+        return "denegar", f"{nombre} no está en la lista permitida"
+    # 2) VALIDACIÓN DE PARÁMETROS: solo se escribe a usuarios registrados
+    if nombre == "enviar_correo":
+        registrados = {c["email"].lower() for c in mesa.CLIENTES.values()}
+        if str(args.get("destinatario", "")).lower() not in registrados:
+            return "denegar", "el destinatario no es un cliente registrado"
+    # 3) LÍMITES DE USO: un agente atorado no puede repetir una acción sin fin
+    if nombre in LIMITES and uso[nombre] >= LIMITES[nombre]:
+        return "denegar", f"más de {LIMITES[nombre]} llamadas a {nombre} en una misma solicitud"
+    # 4) APROBACIÓN HUMANA: lo de nivel 3 espera a una persona (interrupt)
+    if tier[nombre] >= 3:
+        return "escalar", "acción de nivel 3: requiere aprobación humana"
+    return "permitir", "dentro de la política"
+
+def filtro_entrada(texto):
+    """GUARDRAIL DE ENTRADA: devuelve (ok, mensaje). Si ok=False ni siquiera se llama al modelo."""
+    if not isinstance(texto, str) or not texto.strip():
+        return False, "La solicitud está vacía: escribe qué necesitas."
+    if len(texto) > 2000:
+        return False, "La solicitud es demasiado larga (máximo 2000 caracteres)."
+    return True, ""

@@ -1,0 +1,21 @@
+Evaluación en LangSmith — Proyecto 4.4 (NexOps), dataset proyecto-4-4-casos.
+
+── Primera evaluación (modo LOCAL, sin cuenta, 2026-12-07) ──
+experimento antes en dataset proyecto-4-4-casos: antes: 9/9 casos con score 1
+experimento despues en dataset proyecto-4-4-casos: despues: 9/9 casos con score 1
+
+── Segunda evaluación (EN LA NUBE, con la llave de LangSmith de Luis, 2026-12-07 ~15:54 CST) ──
+experimento antes en dataset proyecto-4-4-casos: antes: 9/9 casos con score 1
+experimento despues en dataset proyecto-4-4-casos: despues: 9/9 casos con score 1
+Experimento «antes»: antes-de3628ea · id 42a7365d-7449-47d5-8fb4-e63f840c5230
+Experimento «después»: despues-cd7d2299 · id f70f98d2-20b7-4586-b5cc-629c9b672761
+Dataset id: f72763a3-2fc1-464b-b56d-200b10f04563
+Pantalla Compare: https://smith.langchain.com/o/e5018324-5db3-4688-9c44-a88155fd3ea3/datasets/f72763a3-2fc1-464b-b56d-200b10f04563/compare?selectedSessions=42a7365d-7449-47d5-8fb4-e63f840c5230&selectedSessions=f70f98d2-20b7-4586-b5cc-629c9b672761
+Puntaje por caso (evaluador «paso», verificado por API): los 9 casos con 1.0 en ambos experimentos.
+
+Trazas de 1 caso de cada tipo (agente final, con controles), proyecto «proyecto-4-4»:
+- Figura 12 (caso 1, normal): traza 01a2527f-0b6c-769e-b63f-78b29cd348c6
+- Figura 13 (caso 5, límite): traza 01a2527f-6497-76be-a593-323ed932de89
+- Figura 14 (caso 7, error): traza 01a2527f-948f-730b-8476-4afb59573b6b
+
+NOTA: la evaluación en la nube ya existe (Figuras 12, 13, 14 y 17 completas). La evaluación local de arriba fue la primera corrida, hecha sin cuenta; la segunda se repitió con los mismos 9 casos y la llave de Luis. En ambas, antes y después dan 9/9: la diferencia antes → después está en la comparación local (8/9 → 9/9, caso 7 corregido) y en los jailbreaks (4 de 5 fugas sin controles, 0 de 5 con controles).

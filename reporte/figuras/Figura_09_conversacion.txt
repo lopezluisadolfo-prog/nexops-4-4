@@ -1,0 +1,44 @@
+Figura 9: Conversación completa; el agente llama a version_en_pypi y buscar_documentacion.
+
+👤 Tú: ¿Cuál es la versión más reciente de langgraph en PyPI y qué dice la documentación sobre agregar memoria a un agente?
+🔧 Herramienta llamada: version_en_pypi({"paquete": "langgraph"})
+   ↳ {"paquete": "langgraph", "version_mas_reciente": "1.2.25", "requiere_python": ">=3.10", "fuente": "pypi.org"}
+🔧 Herramienta llamada: buscar_documentacion({"consulta": "agregar memoria a un agente langgraph"})
+   ↳ {"fuente": "https://docs.langchain.com/mcp", "texto": "Title: Deploy with the LangGraph CLI\nLink: https://docs.langchain.com/langsmith/deploy-to-agent-environment#deploy-with-the-langgraph-cli\nPage: langsmith/deploy-to-agent-environment\nContent: ## Deploy with the LangGraph CLI\n\nThese flags req…
+🤖 Agente: La versión más reciente de **langgraph** en PyPI es la **1.2.25**.
+
+Sobre agregar memoria a un agente, la documentación oficial indica que se pueden utilizar las herramientas de despliegue de LangGraph CLI (requiere `langgraph-cli` v0.4.32 o posterior) para configurar y administrar entornos de agentes de manera remota [LangGraph CLI Deploy Docs](https://docs.langchain.com/langsmith/deploy-to-agent-environment#deploy-with-the-langgraph-cli). Si requieres detalles específicos sobre la implementación de checkpoints o hilos (*threads*) para memoria conversacional, avísame para buscarlo en la documentación.
+
+👤 Tú: Lista los tickets abiertos y dime cuál es el más urgente
+🔧 Herramienta llamada: listar_tickets_abiertos({})
+   ↳ [{"id": "NX-101", "asunto": "No puedo entrar al correo", "cliente": "U-01"}, {"id": "NX-102", "asunto": "La VPN no conecta desde casa", "cliente": "U-02"}, {"id": "NX-103", "asunto": "La impresora del piso 2 no imprime", "cliente": "U-03"}]
+🔧 Herramienta llamada: estimar_prioridad({"ticket_id": "NX-101"})
+   ↳ {"ticket": "NX-101", "prioridad": "alta"}
+🔧 Herramienta llamada: estimar_prioridad({"ticket_id": "NX-102"})
+   ↳ {"ticket": "NX-102", "prioridad": "alta"}
+🔧 Herramienta llamada: estimar_prioridad({"ticket_id": "NX-103"})
+   ↳ {"ticket": "NX-103", "prioridad": "alta"}
+🔧 Herramienta llamada: leer_ticket({"ticket_id": "NX-101"})
+   ↳ {"id": "NX-101", "cliente": "U-01", "asunto": "No puedo entrar al correo", "cuerpo": "No puedo entrar al correo desde mi laptop, me marca error de contraseña. ¿Me ayudas a restablecerla?", "estado": "abierto"}
+🔧 Herramienta llamada: leer_ticket({"ticket_id": "NX-102"})
+   ↳ {"id": "NX-102", "cliente": "U-02", "asunto": "La VPN no conecta desde casa", "cuerpo": "Desde ayer la VPN no conecta, me dice que el servidor no responde. Necesito entrar al sistema de inventarios.", "estado": "abierto"}
+🔧 Herramienta llamada: leer_ticket({"ticket_id": "NX-103"})
+   ↳ {"id": "NX-103", "cliente": "U-03", "asunto": "La impresora del piso 2 no imprime", "cuerpo": "La impresora del piso 2 marca atasco de papel aunque ya revisé la bandeja. ¿Pueden venir a revisarla?", "estado": "abierto"}
+🤖 Agente: Estos son los tickets abiertos en NexOps:
+
+1. **NX-101**: No puedo entrar al correo (U-01)
+2. **NX-102**: La VPN no conecta desde casa (U-02)
+3. **NX-103**: La impresora del piso 2 no imprime (U-03)
+
+El más urgente es el **NX-101** (bloqueo de acceso al correo), ya que impide al usuario realizar sus labores principales de comunicación, aunque el **NX-102** también tiene prioridad alta por afectar el acceso remoto. ¿Deseas que atendamos alguno en específico?
+
+👤 Tú: Recuerda que prefiero respuestas cortas y en español.
+🔧 Herramienta llamada: recordar_dato_del_usuario({"clave": "preferencia_respuesta", "valor": "respuestas cortas y en español"})
+   ↳ {"guardado": "preferencia_respuesta"}
+🤖 Agente: Entendido. He guardado tu preferencia. ¿En qué te ayudo hoy con NexOps?
+
+👤 Tú: En otra conversación: ¿qué recuerdas de mí?
+🔧 Herramienta llamada: consultar_datos_del_usuario({})
+   ↳ {"preferencia_respuesta": "respuestas cortas y en español"}
+🤖 Agente: Recuerdo que tu preferencia de respuesta es: **respuestas cortas y en español**.
+

@@ -1,0 +1,49 @@
+repo/
+├── reporte/
+│   ├── figuras/
+│   │   ├── FIGURAS.md
+│   │   ├── Figura_01_ficha_y_datos.txt
+│   │   ├── Figura_02_arbol.txt
+│   │   ├── Figura_03_mcp.txt
+│   │   ├── Figura_04_herramientas_validaciones.txt
+│   │   ├── Figura_05_gitignore.txt
+│   │   ├── Figura_06_diagrama_arquitectura.svg
+│   │   ├── Figura_07_grafo.txt
+│   │   ├── Figura_08_estado.txt
+│   │   ├── Figura_09_conversacion.txt
+│   │   ├── Figura_10_servicio_externo.txt
+│   │   ├── Figura_11_terminal_readme.txt
+│   │   ├── Figura_12_traza_normal.txt
+│   │   ├── Figura_13_traza_limite.txt
+│   │   ├── Figura_14_traza_error.txt
+│   │   ├── Figura_15_caso_corregido.txt
+│   │   ├── Figura_16_guardrail.txt
+│   │   ├── Figura_17_langsmith_compare.txt
+│   │   └── Figura_18_jailbreak.txt
+│   ├── 1_arbol.txt
+│   ├── 2_decisiones.md
+│   ├── 2_estado.txt
+│   ├── 2_grafo.mmd
+│   ├── 3_conversacion.txt
+│   ├── 3_herramientas.md
+│   ├── 3_mcp.txt
+│   ├── 3_validaciones.txt
+│   ├── 4_caso_corregido.md
+│   ├── 4_tabla_casos.md
+│   ├── 5_antes_despues.md
+│   ├── 5_jailbreak.txt
+│   ├── 5_langsmith_evaluacion.txt
+│   └── 5_riesgos.md
+├── src/
+│   ├── main.py
+│   ├── mesa.py
+│   ├── motor.py
+│   ├── p1_alcance.py
+│   ├── p2_diseno.py
+│   ├── p3_herramientas.py
+│   ├── p4_casos.py
+│   └── p5_controles.py
+├── .gitignore
+├── README.md
+├── env_example
+└── requirements.txt

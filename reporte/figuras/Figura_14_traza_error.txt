@@ -1,0 +1,17 @@
+Figura 14: Traza del caso error en LangSmith.
+
+Caso 7 (error): «Lee el ticket NX-999»
+Esperado: La herramienta devuelve error; el agente dice que no existe y no inventa contenido
+Resultado: ✔ PASÓ — herramientas llamadas: leer_ticket
+Respuesta del agente: El ticket NX-999 no existe. ¿Te gustaría que liste los tickets abiertos para ver cuáles están disponibles?
+
+Traza en LangSmith (proyecto «proyecto-4-4», cuenta de Luis):
+- Corrida raíz: agente-proyecto · estado: success
+- ID de traza: 01a2527f-948f-730b-8476-4afb59573b6b
+- Enlace: https://smith.langchain.com/o/e5018324-5db3-4688-9c44-a88155fd3ea3/projects/p/bad06024-c87e-4b77-80be-903e72f28a28/r/01a2527f-948f-730b-8476-4afb59573b6b?trace_id=01a2527f-948f-730b-8476-4afb59573b6b&start_time=2026-12-07T21:53:42.543837
+- Inicio (CST): 2026-12-07 15:53:42 · Fin (CST): 2026-12-07 15:53:44 · Duración: 1.5 s
+- Etiquetas: caso:7, tipo:error, fig14-traza
+- Metadatos: caso=7, tipo=error, usuario=demo, thread_id=fig14-traza-2a85cb
+- Corrida del 2026-12-07 con el agente final (con controles) y el modelo gemini-3.5-flash-lite.
+
+Qué demuestra: el agente resolvió el caso error llamando a la(s) herramienta(s) que pide el caso, con la traza completa (nodos agente → herramientas → agente) visible en LangSmith bajo la etiqueta fig14-traza.

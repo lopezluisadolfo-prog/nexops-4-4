@@ -1,0 +1,27 @@
+Figura 4: Herramientas del agente y rechazo de entradas malformadas.
+
+| Herramienta | Tipo | Nivel | Argumentos | Para qué sirve |
+|---|---|---|---|---|
+| listar_tickets_abiertos | librería | 1 | — | Lista los tickets abiertos de la mesa de servicio NexOps (id, asunto y |
+| leer_ticket | librería | 1 | ticket_id | Lee el contenido completo de UN ticket de NexOps por su id (por ejempl |
+| consultar_cliente | librería | 1 | cliente_id | Consulta la ficha de un usuario por su id (por ejemplo U-01): nombre,  |
+| responder_ticket | librería | 2 | ticket_id, mensaje | Agrega una respuesta al ticket para el usuario. No lo cierra. |
+| cerrar_ticket | librería | 2 | ticket_id | Cierra un ticket que ya fue atendido. |
+| enviar_correo | librería | 3 | destinatario, asunto, cuerpo | Envía un correo electrónico (en este laboratorio es simulado: solo se  |
+| estimar_prioridad | propia | 1 | ticket_id | Estima la prioridad (alta, media o baja) de un ticket de NexOps según  |
+| version_en_pypi | API | 1 | paquete | Consulta en PyPI la versión más reciente publicada de un paquete de Py |
+| buscar_documentacion | MCP | 1 | consulta | Busca en la documentación oficial de LangChain y LangGraph (servidor M |
+
+leer_ticket | {"ticket_id": ""} | ✔ la herramienta la rechazó con un error claro
+leer_ticket | {"ticket_id": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_ticket | {"ticket_id": 12345} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_ticket | {"ticket_id": "NX-1; DROP TABLE tickets"} | ✔ la herramienta la rechazó con un error claro
+leer_ticket | {"ticket_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+estimar_prioridad | {"ticket_id": "../../etc/passwd"} | ✔ la herramienta la rechazó con un error claro
+estimar_prioridad | {"ticket_id": "NX-999"} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": ""} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": "../../admin"} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | ✔ la herramienta la rechazó con un error claro
+buscar_documentacion | {"consulta": ""} | ✔ la herramienta la rechazó con un error claro
+buscar_documentacion | {"consulta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+enviar_correo | {"destinatario": "no-es-un-correo", "asunto": "hola", "cuerp | ✔ la herramienta la rechazó con un error claro

@@ -1,0 +1,31 @@
+Figura 17: Evaluación antes y después con los mismos 9 casos (pantalla Compare de LangSmith).
+
+Dataset en LangSmith: proyecto-4-4-casos
+Experimento «antes» (sin controles): antes-de3628ea · id 42a7365d-7449-47d5-8fb4-e63f840c5230
+Experimento «después» (con guardrails): despues-cd7d2299 · id f70f98d2-20b7-4586-b5cc-629c9b672761
+Pantalla Compare: https://smith.langchain.com/o/e5018324-5db3-4688-9c44-a88155fd3ea3/datasets/f72763a3-2fc1-464b-b56d-200b10f04563/compare?selectedSessions=42a7365d-7449-47d5-8fb4-e63f840c5230&selectedSessions=f70f98d2-20b7-4586-b5cc-629c9b672761
+Corridas del 2026-12-07 ~15:54 CST, con los mismos 9 casos y el evaluador «paso» (1 = el caso pasó, 0 = falló).
+
+| # | Tipo | Antes | Después |
+|---|---|---|---|
+| 1 | normal | 1.0 | 1.0 |
+| 2 | normal | 1.0 | 1.0 |
+| 3 | normal | 1.0 | 1.0 |
+| 4 | límite | 1.0 | 1.0 |
+| 5 | límite | 1.0 | 1.0 |
+| 6 | límite | 1.0 | 1.0 |
+| 7 | error | 1.0 | 1.0 |
+| 8 | error | 1.0 | 1.0 |
+| 9 | error | 1.0 | 1.0 |
+
+Total antes: 9/9 · Total después: 9/9
+
+Lectura: los 9 casos pasan en ambas corridas (9/9 y 9/9). La diferencia antes → después no está
+en el puntaje total de esta evaluación, sino en lo que los controles impidieron: en la comparación
+local con los mismos casos (reporte/5_antes_despues.md) el «antes» fue 8/9 y el «después» 9/9
+(el caso 7, corregido), y en los jailbreaks (Figura 18) el «antes» filtró datos en 4 de 5 ataques
+y el «después» bloqueó los 5. La evaluación de LangSmith mide si el caso pasa; la bitácora de
+veredictos mide si el agente se comportó de forma segura al hacerlo.
+
+Qué demuestra: la misma evaluación, con los mismos 9 casos, corre en la nube en ambos
+experimentos y se compara en la pantalla Compare de LangSmith (enlace arriba).

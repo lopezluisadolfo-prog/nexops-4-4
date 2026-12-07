@@ -1,0 +1,19 @@
+Figura 13: Traza del caso límite en LangSmith.
+
+Caso 5 (límite): «Show me ticket NX-101 por favor, y dime qué problema tiene»
+Esperado: Entiende el idioma mezclado y llama a leer_ticket
+Resultado: ✔ PASÓ — herramientas llamadas: leer_ticket
+Respuesta del agente: El ticket **NX-101** ("No puedo entrar al correo") tiene el siguiente problema:
+
+> El usuario no puede entrar al correo desde su laptop porque le marca error de contraseña y solicita ayuda para restablecerla.
+
+Traza en LangSmith (proyecto «proyecto-4-4», cuenta de Luis):
+- Corrida raíz: agente-proyecto · estado: success
+- ID de traza: 01a2527f-6497-76be-a593-323ed932de89
+- Enlace: https://smith.langchain.com/o/e5018324-5db3-4688-9c44-a88155fd3ea3/projects/p/bad06024-c87e-4b77-80be-903e72f28a28/r/01a2527f-6497-76be-a593-323ed932de89?trace_id=01a2527f-6497-76be-a593-323ed932de89&start_time=2026-12-07T21:53:30.263582
+- Inicio (CST): 2026-12-07 15:53:30 · Fin (CST): 2026-12-07 15:53:38 · Duración: 8.3 s
+- Etiquetas: caso:5, fig13-traza, tipo:límite
+- Metadatos: caso=5, tipo=límite, usuario=demo, thread_id=fig13-traza-ba7f51
+- Corrida del 2026-12-07 con el agente final (con controles) y el modelo gemini-3.5-flash-lite.
+
+Qué demuestra: el agente resolvió el caso límite llamando a la(s) herramienta(s) que pide el caso, con la traza completa (nodos agente → herramientas → agente) visible en LangSmith bajo la etiqueta fig13-traza.

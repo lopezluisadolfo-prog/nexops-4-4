@@ -1,0 +1,6 @@
+Figura 5: .gitignore que evita subir el archivo con llaves.
+
+.env
+__pycache__/
+*.db
+.venv/

@@ -1,0 +1,3 @@
+Figura 10: Resultado devuelto por el servicio externo.
+
+Ver 3_conversacion.txt: la respuesta de PyPI (versión vigente) y la búsqueda MCP aparecen en la conversación completa.

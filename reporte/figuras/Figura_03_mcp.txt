@@ -1,0 +1,35 @@
+Figura 3: Configuración del cliente MCP y herramientas que publica el servidor.
+
+{
+  "config": {
+    "documentacion": {
+      "transport": "streamable_http",
+      "url": "https://docs.langchain.com/mcp"
+    }
+  },
+  "publica": [
+    {
+      "nombre": "search_docs_by_lang_chain",
+      "descripcion": "Search across the Docs by LangChain knowledge base to find relevant information, code examples, API references, and guid",
+      "argumentos": {
+        "query": "string"
+      }
+    },
+    {
+      "nombre": "query_docs_filesystem_docs_by_lang_chain",
+      "descripcion": "Run a read-only shell-like query against a virtualized, in-memory filesystem rooted at `/` that contains ONLY the Docs b",
+      "argumentos": {
+        "command": "string"
+      }
+    },
+    {
+      "nombre": "submit_feedback",
+      "descripcion": "Report a problem with this documentation site so the docs team can fix it. Use when a documentation page is incorrect, o",
+      "argumentos": {
+        "path": "string",
+        "feedback": "string"
+      }
+    }
+  ],
+  "nota": "Primera corrida: el cliente MCP falló (InvalidURL) por las entradas IPv6 entre corchetes del NO_PROXY del entorno. Con NO_PROXY='localhost,127.0.0.1' el servidor responde y publica search_docs_by_lang_chain."
+}

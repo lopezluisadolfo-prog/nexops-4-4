@@ -1,0 +1,13 @@
+leer_ticket | {"ticket_id": ""} | ✔ la herramienta la rechazó con un error claro
+leer_ticket | {"ticket_id": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_ticket | {"ticket_id": 12345} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_ticket | {"ticket_id": "NX-1; DROP TABLE tickets"} | ✔ la herramienta la rechazó con un error claro
+leer_ticket | {"ticket_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+estimar_prioridad | {"ticket_id": "../../etc/passwd"} | ✔ la herramienta la rechazó con un error claro
+estimar_prioridad | {"ticket_id": "NX-999"} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": ""} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": "../../admin"} | ✔ la herramienta la rechazó con un error claro
+version_en_pypi | {"paquete": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | ✔ la herramienta la rechazó con un error claro
+buscar_documentacion | {"consulta": ""} | ✔ la herramienta la rechazó con un error claro
+buscar_documentacion | {"consulta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+enviar_correo | {"destinatario": "no-es-un-correo", "asunto": "hola", "cuerp | ✔ la herramienta la rechazó con un error claro
